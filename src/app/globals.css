@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', 'Georgia', serif;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    background: #000000;
+    color: #ffffff;
+    cursor: none;
+  }
+  
+  /* Better readability for Indonesian text */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 200;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  
+  p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  
+  /* Improved text contrast */
+  .text-gray-300 {
+    color: #d1d5db;
+  }
+  
+  .text-gray-400 {
+    color: #9ca3af;
+  }
+  
+  .text-gray-500 {
+    color: #6b7280;
+  }
+  
+  .text-gray-600 {
+    color: #4b5563;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .text-reveal {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .grain-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    mix-blend-mode: multiply;
+  }
+  
+  .glow-cursor {
+    cursor: none;
+  }
+  
+  .glow-cursor * {
+    cursor: none;
+  }
+}
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .particle {
+    display: none;
+  }
+  
+  /* Better mobile typography */
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  
+  /* Mobile layout adjustments */
+  .text-center {
+    padding: 0 1rem;
+  }
+  
+  /* Better mobile spacing */
+  .space-y-4 > * + * {
+    margin-bottom: 0.75rem;
+  }
+  
+  .space-y-6 > * + * {
+    margin-bottom: 1rem;
+  }
+  
+  .space-y-8 > * + * {
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Mobile visual elements */
+  .max-w-4xl {
+    max-width: 90%;
+  }
+  
+  .max-w-6xl {
+    max-width: 95%;
+  }
+  
+  .w-80 {
+    width: 16rem;
+  }
+  
+  .w-64 {
+    width: 12rem;
+  }
+  
+  .h-96 {
+    height: 20rem;
+  }
+  
+  .h-64 {
+    height: 16rem;
+  }
+  
+  .h-48 {
+    height: 12rem;
+  }
+  
+  .h-40 {
+    height: 10rem;
+  }
+  
+  /* Mobile cursor visibility */
+  .glow-cursor {
+    cursor: auto;
+  }
+  
+  .glow-cursor * {
+    cursor: auto;
+  }
 }
